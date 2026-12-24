@@ -13,3 +13,5 @@ Route::get('/hello/{name?}', [HelloController::class, 'show']);
 Route::get('/devices', [HelloController::class, 'devices']);
 
 Route::get('/customers', [CustomerController::class, 'index']);
+
+Route::get('/customers/{customer}', [CustomerController::class, 'show']);

@@ -12,4 +12,9 @@ class CustomerController extends Controller
 
 		return view('customers', ['customers' => $customers]);
 	}
+
+	public function show(\App\Models\Customer $customer)
+	{
+		return view('customer-show', ['customer' => $customer]);
+	}
 }

@@ -1,0 +1,19 @@
+@extends('layouts.app')
+
+@section('title', $customer->name)
+
+@section('content')
+    <h1>{{ $customer->name }}</h1>
+    <p>Customer ID: {{ $customer->id }}</p>
+
+    <h2>Devices</h2>
+    <ul>
+        @forelse ($customer->devices as $device)
+            <li>{{ $device->mac_address }} ({{ $device->status }})</li>
+        @empty
+            <li>No devices.</li>
+        @endforelse
+    </ul>
+
+    <a href="/customers">← Back to all customers</a>
+@endsection

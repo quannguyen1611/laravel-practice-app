@@ -6,7 +6,7 @@
     <h1>Customers</h1>
 
     @foreach ($customers as $customer)
-        <h2>{{ $customer->name }}</h2>
+        <h2><a href="/customers/{{ $customer->id }}">{{ $customer->name }}</a></h2>
         <ul>
             @forelse ($customer->devices as $device)
                 <li>{{ $device->mac_address }} ({{ $device->status }})</li>
