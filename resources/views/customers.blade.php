@@ -1,0 +1,18 @@
+@extends('layouts.app')
+
+@section('title', 'Customers')
+
+@section('content')
+    <h1>Customers</h1>
+
+    @foreach ($customers as $customer)
+        <h2>{{ $customer->name }}</h2>
+        <ul>
+            @forelse ($customer->devices as $device)
+                <li>{{ $device->mac_address }} ({{ $device->status }})</li>
+            @empty
+                <li>No devices.</li>
+            @endforelse
+        </ul>
+    @endforeach
+@endsection
