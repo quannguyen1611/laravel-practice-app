@@ -4,6 +4,7 @@
 
 @section('content')
     <h1>Customers</h1>
+	<a href="/customers/create">+ Add customer</a>
 
     @foreach ($customers as $customer)
         <h2><a href="/customers/{{ $customer->id }}">{{ $customer->name }}</a></h2>

@@ -17,4 +17,20 @@ class CustomerController extends Controller
 	{
 		return view('customer-show', ['customer' => $customer]);
 	}
+
+	public function create()
+	{
+		return view('customer-create');
+	}
+
+	public function store(\Illuminate\Http\Request $request)
+	{
+		$data = $request->validate([
+			'name' => 'required|string|max:100',
+		]);
+
+		\App\Models\Customer::create($data);
+
+		return redirect('/customers');
+	}
 }
