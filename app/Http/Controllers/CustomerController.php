@@ -49,4 +49,15 @@ class CustomerController extends Controller
 
 		return redirect('/customers/' . $customer->id);
 	}
+
+	public function destroy(\App\Models\Customer $customer)
+	{
+		if ($customer->devices()->exists()) {
+			return back()->with('error', 'This customer still has devices. Remove or reassign them before deleting.');
+		}
+
+		$customer->delete();
+
+		return redirect('/customers')->with('success', 'Customer deleted.');
+	}
 }

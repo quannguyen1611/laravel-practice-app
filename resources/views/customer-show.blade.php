@@ -7,6 +7,13 @@
     <p>Customer ID: {{ $customer->id }}</p>
 	<a href="/customers/{{ $customer->id }}/edit">Edit</a>
 
+	<form method="POST" action="/customers/{{ $customer->id }}"
+		onsubmit="return confirm('Delete this customer?');">
+		@csrf
+		@method('DELETE')
+		<button type="submit">Delete</button>
+	</form>
+
     <h2>Devices</h2>
     <ul>
         @forelse ($customer->devices as $device)
