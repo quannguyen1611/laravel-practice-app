@@ -33,4 +33,20 @@ class CustomerController extends Controller
 
 		return redirect('/customers');
 	}
+
+	public function edit(\App\Models\Customer $customer)
+	{
+		return view('customer-edit', ['customer' => $customer]);
+	}
+
+	public function update(\Illuminate\Http\Request $request, \App\Models\Customer $customer)
+	{
+		$data = $request->validate([
+			'name' => 'required|string|max:100',
+		]);
+
+		$customer->update($data);
+
+		return redirect('/customers/' . $customer->id);
+	}
 }

@@ -5,6 +5,7 @@
 @section('content')
     <h1>{{ $customer->name }}</h1>
     <p>Customer ID: {{ $customer->id }}</p>
+	<a href="/customers/{{ $customer->id }}/edit">Edit</a>
 
     <h2>Devices</h2>
     <ul>
