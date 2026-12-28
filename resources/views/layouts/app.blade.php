@@ -8,6 +8,15 @@
         <a href="/hello">Hello</a> |
         <a href="/devices">Devices</a>
 		<a href="/customers">Customers</a>
+		@auth
+			| Logged in as {{ auth()->user()->name }}
+			<form method="POST" action="/logout" style="display: inline;">
+				@csrf
+				<button type="submit">Log out</button>
+			</form>
+		@else
+			| <a href="/login">Log in</a>
+		@endauth
     </nav>
     <hr>
 
