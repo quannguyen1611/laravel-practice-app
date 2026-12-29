@@ -4,16 +4,17 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use App\Http\Resources\DeviceResource;
 
 class DeviceController extends Controller
 {
     public function index()
 	{
-		return \App\Models\Device::with('customer')->get();
+		return DeviceResource::collection(\App\Models\Device::with('customer')->get());
 	}
 
 	public function show(\App\Models\Device $device)
 	{
-		return $device->load('customer');
+		return new DeviceResource($device->load('customer'));
 	}
 }
