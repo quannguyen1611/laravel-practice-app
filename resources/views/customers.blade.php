@@ -6,6 +6,11 @@
     <h1>Customers</h1>
 	<a href="/customers/create">+ Add customer</a>
 
+	<form method="GET" action="/customers">
+		<input type="text" name="search" value="{{ request('search') }}" placeholder="Search by name">
+		<button type="submit">Search</button>
+	</form>
+
     @foreach ($customers as $customer)
         <h2><a href="/customers/{{ $customer->id }}">{{ $customer->name }}</a></h2>
         <ul>
@@ -16,4 +21,5 @@
             @endforelse
         </ul>
     @endforeach
+	{{ $customers->links() }}
 @endsection

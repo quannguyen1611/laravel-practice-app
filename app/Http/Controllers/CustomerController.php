@@ -6,9 +6,15 @@ use Illuminate\Http\Request;
 
 class CustomerController extends Controller
 {
-    public function index()
+    public function index(\Illuminate\Http\Request $request)
 	{
-		$customers = \App\Models\Customer::with('devices')->get();
+		$customers = \App\Models\Customer::with('devices')
+			->when($request->search, function ($query, $search) {
+				$query->where('name', 'like', "%{$search}%");
+			})
+			->orderBy('name')
+			->paginate(10)
+			->withQueryString();
 
 		return view('customers', ['customers' => $customers]);
 	}
