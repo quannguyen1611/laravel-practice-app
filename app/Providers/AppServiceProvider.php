@@ -19,6 +19,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        \Illuminate\Support\Facades\Gate::define('delete-customer', function ($user) {
+			return $user->is_admin;
+		});
     }
 }

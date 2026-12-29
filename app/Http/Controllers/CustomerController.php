@@ -52,6 +52,7 @@ class CustomerController extends Controller
 
 	public function destroy(\App\Models\Customer $customer)
 	{
+		\Illuminate\Support\Facades\Gate::authorize('delete-customer');
 		if ($customer->devices()->exists()) {
 			return back()->with('error', 'This customer still has devices. Remove or reassign them before deleting.');
 		}
