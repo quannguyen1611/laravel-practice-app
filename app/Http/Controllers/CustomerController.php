@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Http\Requests\CustomerRequest;
 
 class CustomerController extends Controller
 {
@@ -29,13 +30,9 @@ class CustomerController extends Controller
 		return view('customer-create');
 	}
 
-	public function store(\Illuminate\Http\Request $request)
+	public function store(CustomerRequest $request)
 	{
-		$data = $request->validate([
-			'name' => 'required|string|max:100',
-		]);
-
-		\App\Models\Customer::create($data);
+		\App\Models\Customer::create($request->validated());
 
 		return redirect('/customers');
 	}
@@ -45,13 +42,9 @@ class CustomerController extends Controller
 		return view('customer-edit', ['customer' => $customer]);
 	}
 
-	public function update(\Illuminate\Http\Request $request, \App\Models\Customer $customer)
+	public function update(CustomerRequest $request, \App\Models\Customer $customer)
 	{
-		$data = $request->validate([
-			'name' => 'required|string|max:100',
-		]);
-
-		$customer->update($data);
+		$customer->update($request->validated());
 
 		return redirect('/customers/' . $customer->id);
 	}
