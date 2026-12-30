@@ -12,7 +12,7 @@ class CustomerController extends Controller
 			->when($request->search, function ($query, $search) {
 				$query->where('name', 'like', "%{$search}%");
 			})
-			->orderBy('name')
+			->orderBy('id')
 			->paginate(10)
 			->withQueryString();
 

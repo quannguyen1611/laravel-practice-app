@@ -4,6 +4,7 @@
 
 @section('content')
     <h1>Customers</h1>
+
 	<a href="/customers/create">+ Add customer</a>
 
 	<form method="GET" action="/customers">
@@ -21,5 +22,6 @@
             @endforelse
         </ul>
     @endforeach
+	
 	{{ $customers->links() }}
 @endsection
