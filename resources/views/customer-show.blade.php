@@ -6,6 +6,11 @@
     <h1>{{ $customer->name }}</h1>
     <p>Customer ID: {{ $customer->id }}</p>
 	<a href="/customers/{{ $customer->id }}/edit">Edit</a>
+	<form method="POST" action="/customers/{{ $customer->id }}/report">
+		@csrf
+		<button type="submit">Generate report</button>
+		
+	</form>
 
 	@can('delete-customer')
 		<form method="POST" action="/customers/{{ $customer->id }}"

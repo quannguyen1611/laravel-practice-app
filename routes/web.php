@@ -23,6 +23,7 @@ Route::middleware('auth')->group(function () {
     Route::delete('/customers/{customer}', [CustomerController::class, 'destroy']);
 
     Route::post('/logout', [AuthController::class, 'logout']);
+	Route::post('/customers/{customer}/report', [CustomerController::class, 'report']);
 });
 
 Route::middleware('guest')->group(function () {

@@ -32,7 +32,9 @@ class CustomerController extends Controller
 
 	public function store(CustomerRequest $request)
 	{
-		\App\Models\Customer::create($request->validated());
+		$customer = \App\Models\Customer::create($request->validated());
+
+		\App\Events\CustomerCreated::dispatch($customer);
 
 		return redirect('/customers');
 	}
@@ -59,5 +61,12 @@ class CustomerController extends Controller
 		$customer->delete();
 
 		return redirect('/customers')->with('success', 'Customer deleted.');
+	}
+
+	public function report(\App\Models\Customer $customer)
+	{
+		\App\Jobs\GenerateCustomerReport::dispatch($customer);
+
+		return back()->with('success', 'Report is being generated in the background.');
 	}
 }
